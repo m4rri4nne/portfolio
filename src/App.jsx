@@ -1,40 +1,31 @@
-import { createContext, useState, useEffect } from 'react'
+import { createContext, useState } from 'react'
 import { translations } from './translations'
+import { Sprites } from './components/Ornaments'
 import Nav from './components/Nav'
 import Hero from './components/Hero'
+import Ticker from './components/Ticker'
 import About from './components/About'
-import Divider from './components/Divider'
+import Career from './components/Career'
 import Articles from './components/Articles'
 import Projects from './components/Projects'
-import Contact from './components/Contact'
 import Footer from './components/Footer'
 
 export const AppContext = createContext()
 
 export default function App() {
-  const [theme, setTheme] = useState('light')
   const [lang, setLang] = useState('pt')
-
-  useEffect(() => {
-    document.documentElement.setAttribute('data-theme', theme)
-  }, [theme])
-
-  function toggleTheme() {
-    setTheme(t => (t === 'dark' ? 'light' : 'dark'))
-  }
-
   const t = translations[lang]
 
   return (
-    <AppContext.Provider value={{ theme, toggleTheme, lang, setLang, t }}>
-      <div className="mist" aria-hidden="true" />
+    <AppContext.Provider value={{ lang, setLang, t }}>
+      <Sprites />
       <Nav />
       <Hero />
-      <Divider />
+      <Ticker />
       <About />
+      <Career />
       <Articles />
       <Projects />
-      <Contact />
       <Footer />
     </AppContext.Provider>
   )

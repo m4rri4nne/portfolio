@@ -1,8 +1,8 @@
 import { useContext, useEffect, useState } from 'react'
 import { AppContext } from '../App'
-import { Rabbit, SectionHead } from './Ornaments'
+import { SectionHead } from './Ornaments'
 
-const PAGE_SIZE = 6
+const PAGE_SIZE = 5
 
 function formatDate(iso) {
   const d = new Date(iso)
@@ -35,7 +35,7 @@ export default function Articles() {
   return (
     <section id="articles">
       <div className="s-inner">
-        <SectionHead icon={<Rabbit kind="lan" size={56} />} eyebrow={t['art.eyebrow']} title={t['art.title']} />
+        <SectionHead eyebrow={t['art.eyebrow']} title={t['art.title']} />
         <div className="articles-grid">
           {loading
             ? Array.from({ length: PAGE_SIZE }).map((_, i) => <div key={i} className="a-card a-card--skeleton" aria-hidden="true" />)

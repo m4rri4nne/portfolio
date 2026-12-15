@@ -1,8 +1,4 @@
-import { useContext } from 'react'
-import { AppContext } from '../App'
-import { Rabbit, SectionHead } from './Ornaments'
-
-const CONTACTS = [
+const SOCIALS = [
   {
     href: 'https://www.linkedin.com/in/alicia-gon%C3%A7alves-paula/',
     label: 'LinkedIn',
@@ -60,26 +56,20 @@ const CONTACTS = [
   },
 ]
 
-export default function Contact() {
-  const { t } = useContext(AppContext)
-
+export default function Socials({ className = '' }) {
   return (
-    <section id="contact">
-      <div className="s-inner">
-        <SectionHead icon={<Rabbit kind="wei" size={56} />} eyebrow={t['con.eyebrow']} title={t['con.title']} />
-        <div className="contact-body">
-          <p>{t['con.p1']}</p>
-          <p>{t['con.p2']}</p>
-        </div>
-        <div className="c-icons">
-            {CONTACTS.map(c => (
-              <a key={c.href} className="c-icon-link" href={c.href} target="_blank" rel="noopener noreferrer" aria-label={c.label}>
-                {c.icon}
-                <span className="c-icon-label">{c.label}</span>
-              </a>
-            ))}
-        </div>
-      </div>
-    </section>
+    <div className={`socials ${className}`.trim()}>
+      {SOCIALS.map(c => (
+        <a
+          key={c.href}
+          className="social-link"
+          href={c.href}
+          {...(c.href.startsWith('mailto:') ? {} : { target: '_blank', rel: 'noopener noreferrer' })}
+        >
+          {c.icon}
+          <span>{c.label}</span>
+        </a>
+      ))}
+    </div>
   )
 }

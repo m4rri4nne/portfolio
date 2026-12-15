@@ -1,9 +1,17 @@
 import { useContext, useEffect, useState } from 'react'
 import { AppContext } from '../App'
-import { Butterfly, SectionHead } from './Ornaments'
+import { SectionHead } from './Ornaments'
 
-const SHOW = 6
-const EXCLUDED = ['portfolio']
+// Hand-picked, in display order. Swap names here to change what is featured.
+const FEATURED = [
+  'obsdian-dev-to',
+  'bl-tracker',
+  'open-terminal-obsidian',
+  'claude-skills-obsidian',
+  'ai-agent-test-selector',
+  'canvas-slides',
+]
+const SHOW = FEATURED.length
 
 export default function Projects() {
   const { t } = useContext(AppContext)
@@ -16,10 +24,7 @@ export default function Projects() {
       .then(data => {
         if (!Array.isArray(data)) return
         setRepos(
-          data
-            .filter(r => !r.fork && r.description && !EXCLUDED.includes(r.name))
-            .sort((a, b) => new Date(b.pushed_at) - new Date(a.pushed_at))
-            .slice(0, SHOW)
+          FEATURED.map(name => data.find(r => r.name === name)).filter(Boolean)
         )
       })
       .catch(() => {})
@@ -29,7 +34,7 @@ export default function Projects() {
   return (
     <section id="projects">
       <div className="s-inner">
-        <SectionHead icon={<Butterfly size={44} />} eyebrow={t['proj.eyebrow']} title={t['proj.title']} />
+        <SectionHead eyebrow={t['proj.eyebrow']} title={t['proj.title']} />
         <div className="projects-grid">
           {loading
             ? Array.from({ length: SHOW }).map((_, i) => <div key={i} className="p-card p-card--skeleton" aria-hidden="true" />)

@@ -2,7 +2,7 @@
 
 # ✦ Alicia Marianne — Portfolio
 
-**QA Engineer · AWS Community Builder · He4rt Developers Mentor**
+**Software Engineer · Node.js · TypeScript · .NET · AWS Community Builder**
 
 [![Deploy](https://github.com/m4rri4nne/portfolio/actions/workflows/deploy.yml/badge.svg)](https://github.com/m4rri4nne/portfolio/actions/workflows/deploy.yml)
 [![Live](https://img.shields.io/badge/Live-GitHub%20Pages-8b4fc8?style=flat-square&logo=github)](https://m4rri4nne.github.io/portfolio/)

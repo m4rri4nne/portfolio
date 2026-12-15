@@ -1,6 +1,8 @@
 import { useContext } from 'react'
 import { AppContext } from '../App'
-import { Butterfly, Rabbit, Hill } from './Ornaments'
+import { Flower } from './Ornaments'
+import ScrambleText from './ScrambleText'
+import Socials from './Socials'
 
 export default function Hero() {
   const { t } = useContext(AppContext)
@@ -9,47 +11,36 @@ export default function Hero() {
     <section className="hero" id="top">
       <div className="hero-inner">
 
-        <div className="avatar-wrap">
-          <div className="moon-gate">
-            <div className="moon-gate-ring" />
-            <div className="moon-gate-img">
-              <img src="https://avatars.githubusercontent.com/u/57607749?v=4" alt="Alicia Marianne" />
-            </div>
-            <Butterfly size={34} className="bf bf-1" />
-            <Butterfly size={22} className="bf bf-2" />
-            <Butterfly size={18} className="bf bf-3" />
-            <div className="rabbits">
-              <Hill width={170} />
-              <Rabbit kind="lan" size={70} />
-              <Rabbit kind="wei" size={62} flip />
-            </div>
-            <div className="tassel" aria-hidden="true">
-              <span className="tassel-cord" />
-              <span className="tassel-knot" />
-              <span className="tassel-cap" />
-              <span className="tassel-fringe" />
-            </div>
-          </div>
-          <div className="avatar-label">QA ENGINEER · SDET</div>
-        </div>
-
         <div className="hero-text">
           <p className="hero-eyebrow">{t['hero.eyebrow']}</p>
-          <h1 className="hero-name">Alicia Marianne Gonçalves</h1>
+          <h1 className="hero-name">
+            <Flower size={26} className="glow" />{' '}
+            <ScrambleText text="Alicia Marianne Gonçalves" delay={500} />
+          </h1>
           <p className="hero-role">{t['hero.role']}</p>
           <p className="hero-bio">{t['hero.bio']}</p>
-          <div className="hero-stats">
-            <div><div className="stat-num">15</div><div className="stat-label">{t['stats.repos']}</div></div>
-            <span className="stat-sep" />
-            <div><div className="stat-num">78</div><div className="stat-label">{t['stats.followers']}</div></div>
-            <span className="stat-sep" />
-            <div><div className="stat-num">6+</div><div className="stat-label">{t['stats.articles']}</div></div>
-          </div>
+          <a className="hero-talks" href="mailto:aliciadepaulaeng@gmail.com?subject=Palestra">
+            <span aria-hidden="true">✦</span> {t['hero.talks']}
+          </a>
+          <Socials />
           <div className="hero-cta">
-            <a href="#projects" className="btn btn-primary">{t['hero.cta1']}</a>
-            <a href="#contact" className="btn btn-ghost">{t['hero.cta2']}</a>
-            <a href="#articles" className="btn btn-ghost">{t['hero.cta3']}</a>
-            <a href={`${import.meta.env.BASE_URL}alicia_depaula.pdf`} download className="btn btn-silver">{t['hero.cta4']}</a>
+            <a href={`${import.meta.env.BASE_URL}alicia_depaula.pdf`} download className="btn btn-primary">⬇ {t['hero.cta4']}</a>
+            <a href="#projects" className="btn btn-ghost">{t['hero.cta1']}</a>
+          </div>
+        </div>
+
+        <div className="avatar-wrap">
+          <div className="avatar">
+            <div className="avatar-halo" />
+            <svg className="avatar-ring" viewBox="0 0 340 340" aria-hidden="true">
+              <circle cx="170" cy="170" r="166" fill="none" strokeWidth="2" strokeDasharray="3 14" strokeLinecap="round" />
+            </svg>
+            <div className="avatar-img">
+              <img src="https://avatars.githubusercontent.com/u/57607749?v=4" alt="Alicia Marianne" />
+            </div>
+            <Flower size={30} className="fl glow" style={{ left: '2%', top: '12%' }} />
+            <Flower size={22} className="fl glow" style={{ right: '4%', top: '38%', animationDelay: '-2s' }} />
+            <Flower size={18} className="fl glow" style={{ left: '14%', bottom: '8%', animationDelay: '-4s' }} />
           </div>
         </div>
 
