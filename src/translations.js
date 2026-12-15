@@ -17,7 +17,7 @@ export const translations = {
     'about.c2.title': 'A missão',
     'about.c2.text': 'Construir back-ends e ferramentas confiáveis e compartilhar o que aprendo em artigos e palestras.',
 
-    'hero.eyebrow': 'Bem-vinde!',
+    'hero.eyebrow': 'Olá!',
     'hero.role': 'Software Engineer · Node.js · TypeScript · .NET',
     'hero.talks': 'Aberta a palestras sobre qualidade e desenvolvimento de software',
     'hero.bio': 'Engenheira de software com 5+ anos em qualidade e automação, agora focada em construir back-ends e ferramentas com Node.js, TypeScript e .NET.',
@@ -48,7 +48,7 @@ export const translations = {
 
     'pg.prev': '← Anterior',
     'pg.next': 'Próxima →',
-    'footer': 'Software Engineer · AWS Community Builder',
+    'footer': 'Software Engineer · AWS Community Builder · He4rt Developers',
   },
   en: {
     'nav.about':    'About',
@@ -99,7 +99,7 @@ export const translations = {
 
     'pg.prev': '← Previous',
     'pg.next': 'Next →',
-    'footer': 'Software Engineer · AWS Community Builder',
+    'footer': 'Software Engineer · AWS Community Builder · He4rt Developers',
   },
   fr: {
     'nav.about':    'À propos',
@@ -150,7 +150,7 @@ export const translations = {
 
     'pg.prev': '← Précédent',
     'pg.next': 'Suivant →',
-    'footer': 'Software Engineer · AWS Community Builder',
+    'footer': 'Software Engineer · AWS Community Builder · He4rt Developers',
   },
 }
 
