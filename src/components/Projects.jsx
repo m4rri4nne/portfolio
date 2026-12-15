@@ -2,16 +2,10 @@ import { useContext, useEffect, useState } from 'react'
 import { AppContext } from '../App'
 import { SectionHead } from './Ornaments'
 
-// Hand-picked, in display order. Swap names here to change what is featured.
-const FEATURED = [
-  'obsdian-dev-to',
-  'bl-tracker',
-  'open-terminal-obsidian',
-  'claude-skills-obsidian',
-  'ai-agent-test-selector',
-  'canvas-slides',
-]
-const SHOW = FEATURED.length
+// Number of most recently pushed repos to show.
+const SHOW = 6
+// Repos that should never be listed (e.g. the profile README repo).
+const EXCLUDE = ['m4rri4nne']
 
 export default function Projects() {
   const { t } = useContext(AppContext)
@@ -19,12 +13,15 @@ export default function Projects() {
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
-    fetch('https://api.github.com/users/m4rri4nne/repos?per_page=100&sort=updated')
+    fetch('https://api.github.com/users/m4rri4nne/repos?per_page=100&sort=pushed')
       .then(r => r.json())
       .then(data => {
         if (!Array.isArray(data)) return
         setRepos(
-          FEATURED.map(name => data.find(r => r.name === name)).filter(Boolean)
+          data
+            .filter(r => !r.fork && !r.archived && !EXCLUDE.includes(r.name))
+            .sort((a, b) => new Date(b.pushed_at) - new Date(a.pushed_at))
+            .slice(0, SHOW)
         )
       })
       .catch(() => {})
